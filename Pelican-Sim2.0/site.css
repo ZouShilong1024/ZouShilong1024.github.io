@@ -111,7 +111,7 @@ svg.hero-button-icon{fill:currentColor!important;stroke:none!important}
 .article p,.article dl{font-size:clamp(16px,1.24vw,21px);line-height:1.7;color:var(--muted)}
 .article p+p{margin-top:1em}
 #abstract,#team{display:grid;grid-template-columns:31% 1fr;gap:4%}
-.article .lead{font-size:clamp(24px,2.2vw,34px);line-height:1.3;color:#fff;letter-spacing:-.025em;margin-bottom:1em}
+#abstract strong{font-weight:600;color:#fff}
 .diagram{border-radius:14px;overflow:hidden;position:relative;display:block}
 .diagram img{display:block;width:100%;aspect-ratio:1100/465}
 .diagram svg{position:absolute;bottom:16px;right:16px;border-radius:50%;background:#021229dc;padding:10px;width:44px!important;height:44px!important}

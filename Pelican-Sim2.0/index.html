@@ -54,7 +54,7 @@
           </div>
           <figure class="comparison" aria-label="Eight selected scores compared with the best reported baseline for each metric">
             <div id="radar"></div>
-            <figcaption><span>Pelican-Sim 2.0</span><span>Best listed baseline</span><small>5 pts per ring</small></figcaption>
+            <figcaption><span>Pelican-Sim 2.0</span><span>Best listed baseline</span></figcaption>
           </figure>
         </div>
         <div id="highlights" aria-label="Benchmark highlights"></div>
@@ -65,9 +65,10 @@
       <section id="abstract">
         <h2>Abstract</h2>
         <div>
-          <p class="lead">What will a robot see if it takes a different route, reaches for an object, or does both at once?</p>
-          <p>Pelican-Sim 2.0 predicts the visual consequences of actions and instructions across navigation, autonomous driving, robotic manipulation, and mobile manipulation. Starting from an observation, it generates video of what happens next. This lets researchers compare candidate actions before running them on a physical robot.</p>
-          <p>The simulator represents movement and manipulation as two synchronized videos. A three-stream diffusion transformer connects both controls to the scene. When a robot returns to a workspace, a memory module retrieves earlier views to help preserve changes the robot has already made.</p>
+          <p>Scaling embodied intelligence requires extensive interaction with the physical world, yet collecting robot experiences and repeatedly executing candidate behaviors in real environments remain costly. Generative world models offer a complementary route to scalable interaction, but extending them from localized manipulation to open-world settings requires composable control, learning from heterogeneous supervision, and persistent scene context. We introduce <strong>Pelican-Sim 2.0</strong>, a unified world model simulator that predicts the visual consequences of specified actions or instructions across navigation, autonomous driving, robotic manipulation, and mobile manipulation.</p>
+          <p>Our key insight is that diverse interactions can share a visual modeling space while preserving distinct control semantics. We represent global movement and local manipulation as composable visual action videos and model their coupled consequences with a three-stream diffusion transformer. A three-stage training strategy progressively adapts visual dynamics to general and embodied videos, learns factorized controls through cross-domain multi-task supervision, and models their coupled effects using jointly annotated mobile-manipulation trajectories. Our Agentic Keyframe Memory (AKM) module retrieves earlier views of relevant scenes and objects to guide generation beyond the recent observation window.</p>
+          <p>Benefiting from these designs, <strong>Pelican-Sim 2.0 ranks first among the compared models on WorldOracle (SV Score on Core, Policy, and Long), WorldSimProbe (RMFA on RoboTwin T2 and T3), and HTEWorld (EWMScore), and leads the official TriWorldBench rankings for tri-view consistency (87.68) and task alignment (87.65).</strong> Its SV Score exceeds that of the best listed baseline by 5.53–10.53 points across the five WorldOracle settings. Its EWMScore of 64.50 surpasses WEM (Wan2.2) by 3.02 points.</p>
+          <p>These capabilities provide a foundation for generating virtual interaction trajectories, comparing candidate actions, and supporting policy planning and evaluation without executing every candidate in the physical world. We will release our training code and model weights.</p>
         </div>
       </section>
       <section id="method">
