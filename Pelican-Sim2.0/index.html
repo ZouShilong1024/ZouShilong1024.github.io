@@ -10,18 +10,16 @@
   <link rel="icon" href="assets/sim2logo.png">
   <link rel="preload" as="image" href="assets/terrain.png">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="rollouts.css">
   <script defer src="benchmarks.js"></script>
   <script defer src="site.js"></script>
+  <script defer src="rollouts.js"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
     <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 12h8m-8 4h6"/></symbol>
-    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M4 6.3q8 3 16 0M4 17.7q8-3 16 0"/></symbol>
-    <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3m-8 0H5q-2 0-2-2v-3"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
-    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
-    <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7Zm0 20V12l9-5M3 7l9 5m-4.5-7.5 9 5"/></symbol>
   </svg>
   <header>
     <nav class="wrap" aria-label="Main navigation">
@@ -31,6 +29,7 @@
         <a href="#abstract">Abstract</a>
         <a href="#method">Method</a>
         <a href="#benchmarks">Benchmarks</a>
+        <a href="#rollouts">Rollouts</a>
         <a href="#team">Team</a>
       </div>
       <a class="previous" href="../Pelican-Sim1.0/index.html">Pelican-Sim 1.0 <svg><use href="#arrow"/></svg></a>
@@ -57,7 +56,54 @@
             <figcaption><span>Pelican-Sim 2.0</span><span>Best listed baseline</span></figcaption>
           </figure>
         </div>
-        <div id="highlights" aria-label="Benchmark highlights"></div>
+        <ul class="hero-features" aria-label="Key model features">
+          <li>
+            <h2>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 21h12M4 21v-3a4 4 0 0 1 8 0v3M7 14l-2-6m6 7L8 7"/>
+                <circle cx="5.5" cy="5.5" r="3"/>
+                <path d="m8.5 5 9 2v3L8 7.5M17.5 10v2m-2 6-2-3 2-3h4l2 3-2 3"/>
+              </svg>
+              Composable Control
+            </h2>
+            <strong>Visual Action Videos</strong>
+            <p>Base and arm motions can be controlled separately or jointly.</p>
+          </li>
+          <li>
+            <h2>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m12 2 10 5-10 5L2 7z" fill="currentColor" fill-opacity=".16"/>
+                <path d="m2 12 10 5 10-5M2 17l10 5 10-5"/>
+              </svg>
+              Tri-stream DiT
+            </h2>
+            <strong>Task-Masked Attention</strong>
+            <p>The RGB stream connects the waypoint and manipulation experts.</p>
+          </li>
+          <li>
+            <h2>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 21v-5h6v-5h6V6h6v15z" fill="currentColor" fill-opacity=".12"/>
+                <path d="M9 16v5m6-10v10M3 10l7-7M5 3h5v5"/>
+              </svg>
+              Three-Stage Training
+            </h2>
+            <strong>Progressive Supervision</strong>
+            <p>The model learns visual dynamics, then separate and joint control.</p>
+          </li>
+          <li>
+            <h2>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="6" y="3" width="16" height="14" rx="2.5"/>
+                <path d="M2 7v11a3 3 0 0 0 3 3h13"/>
+                <path d="m14 6 3.5 4-3.5 4-3.5-4z" fill="currentColor" fill-opacity=".23"/>
+              </svg>
+              Keyframe Memory
+            </h2>
+            <strong>Agentic Retrieval</strong>
+            <p>An agent retrieves up to four earlier views of the scene per clip.</p>
+          </li>
+        </ul>
         <a class="scroll" href="#abstract">Scroll to explore <svg><use href="#down"/></svg></a>
       </div>
     </section>
@@ -100,11 +146,56 @@
         </div>
         <p class="note">Scores from the December 2026 technical report. Each comparison uses the models listed for that metric. The simulator was fine-tuned separately for each benchmark.</p>
       </section>
+      <section id="rollouts" aria-labelledby="rollouts-heading">
+        <div class="reel-heading">
+          <h2 id="rollouts-heading">Model rollouts</h2>
+          <div class="reel-tabs" role="group" aria-label="Video benchmark">
+            <button aria-pressed="true">WorldOracle</button>
+            <button aria-pressed="false">WorldSimProbe</button>
+            <button aria-pressed="false">TriWorldBench</button>
+          </div>
+        </div>
+        <div class="reel-info" aria-live="polite">
+          <h3 id="case-name"></h3>
+          <span id="case-source"></span>
+        </div>
+        <div class="viewer">
+          <div class="view-labels"><span>Pelican-Sim 2.0</span><span>Ground Truth</span></div>
+          <div class="paired">
+            <video id="comparison-video" playsinline muted loop preload="auto"></video>
+            <span id="clip-error" role="alert" hidden>Video unavailable. Select another example or reload the page.</span>
+          </div>
+          <div class="transport">
+            <button id="play-clip" aria-label="Play" title="Play or pause">
+              <svg viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg>
+            </button>
+            <span id="elapsed"></span>
+            <input id="scrub" type="range" min="0" value="0" aria-label="Frame">
+            <span id="clip-end"></span>
+            <span id="frame-readout"></span>
+            <button id="frame-back" title="Previous frame" aria-label="Previous frame"><svg viewBox="0 0 24 24"><path d="M5 5v14m14-14v14L8 12Z"/></svg></button>
+            <button id="frame-next" title="Next frame" aria-label="Next frame"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5v14l11-7Z"/></svg></button>
+            <select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+            <button id="expand-clip" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+          </div>
+          <div id="cameras" role="group" aria-label="Camera view" hidden>
+            <button data-view="all">All views</button>
+            <button data-view="head">Head</button><button data-view="left">Left wrist</button><button data-view="right">Right wrist</button>
+          </div>
+        </div>
+        <div class="strip-heading">
+          <span>Validation examples</span>
+          <span id="case-number"></span>
+          <button id="prev-case" aria-label="Previous example"><svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg></button>
+          <button id="next-case" aria-label="Next example"><svg viewBox="0 0 24 24"><path d="M10 5l7 7-7 7"/></svg></button>
+        </div>
+        <div id="case-strip" role="group" aria-label="Select a validation example"></div>
+      </section>
       <section id="team">
         <div><h2>Team</h2><p>WFM System Group<br>X-Humanoid</p></div>
         <dl>
           <dt>Core contributors</dt><dd>Shilong Zou, Qinghua Xing, Guoze Sun</dd>
-          <dt>Contributors</dt><dd>Shilin Zhang, Zeyuan Ding, Yi Zhang, Yuhang Huang, Ke Cheng, Junwei Liao, Han Dong, Yijie Tang</dd>
+          <dt>Contributors</dt><dd>Shilin&nbsp;Zhang, Zeyuan&nbsp;Ding, Yi&nbsp;Zhang, Yuhang&nbsp;Huang, Lingfeng&nbsp;Tan, Junwei&nbsp;Liao, Zebin&nbsp;Huang, Wei&nbsp;Li, Ke&nbsp;Cheng, Han&nbsp;Dong, Yijie&nbsp;Tang</dd>
           <dt>Technical leads</dt><dd>Yong Dai, Shilong Zou</dd>
           <dt>Corresponding authors</dt><dd>Jian Tang, Xiaozhu Ju</dd>
         </dl>

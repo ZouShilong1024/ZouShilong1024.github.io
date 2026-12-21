@@ -1,13 +1,13 @@
 const $ = selector => document.querySelector(selector);
 const model = 'Pelican-Sim 2.0';
 const featured = [
-  { icon: 'globe', metric: 0, label: 'SV Score · G2 Core', title: 'Action fidelity',
+  { metric: 0, title: 'Action fidelity',
     text: 'WorldOracle compares predictions with real robot executions. Pelican-Sim 2.0 leads the listed models in all five settings, with its largest gain on AgiBot G2 Policy (+10.53 SV points). The submission is unranked on the public leaderboard.' },
-  { icon: 'scan', metric: 1, label: 'RMFA · RoboTwin T2', title: 'Motion under new controls',
+  { metric: 1, title: 'Motion under new controls',
     text: 'RoboTwin T2 tests actions transferred between tasks. T3 varies who provides the actions. Pelican-Sim 2.0 leads on both tracks, while Ctrl-World leads on calibration and grounding. The overall mean is the report’s average of the four tracks.' },
-  { icon: 'layers', metric: 0, label: 'EWMScore', title: 'Multi-turn instructions',
+  { metric: 0, title: 'Multi-turn instructions',
     text: 'HTEWorld tests whether a simulator preserves scene and object states across successive instructions. Pelican-Sim 2.0 leads on 15 of 16 component metrics. Their mean, EWMScore, is 3.02 points above WEM (Wan2.2).' },
-  { icon: 'cube', metric: 0, label: 'Tri-view consistency', title: 'Synchronized camera views',
+  { metric: 0, title: 'Synchronized camera views',
     text: 'The simulator predicts a head view and two wrist views of the same task. It ranked first in tri-view consistency and task alignment, and 14th overall among 79 entries on December 13, 2026. The chart shows the subset of models in the report.' }
 ];
 const axes = [
@@ -27,7 +27,7 @@ function highlight(b, m) {
   const values = scores(b, m);
   const ours = benchmarks[b].rows[model][m];
   const best = values.find(entry => entry.name !== model);
-  return {values, ours, best, gain: fmt(ours - best.value)};
+  return {ours, best, gain: fmt(ours - best.value)};
 }
 function drawRadar() {
   const data = axes.map(([b, m]) => highlight(b, m));
@@ -95,19 +95,6 @@ function drawRadar() {
     for(const type of ['pointerleave','blur','click']) link.addEventListener(type,()=>tip.hidden=true);
   });
 }
-function drawCards() {
-  $('#highlights').innerHTML = featured.map(({icon, metric, label}, b) => {
-    const {values,ours,best,gain}=highlight(b,metric);
-    const bars = values.reverse().map(({name,value})=>
-      `<i title="${name} · ${fmt(value)}" style="height:${value}%"></i>`).join('');
-    return `<a href="#benchmarks" class="card bench-${b}" data-b="${b}" data-m="${metric}" aria-label="${benchmarks[b].name}, ${label}, ${fmt(ours)}, +${gain} vs ${best.name}">
-      <div class="card-title"><svg><use href="#${icon}"/></svg>${benchmarks[b].name}<svg><use href="#arrow"/></svg></div>
-      <div class="number">${fmt(ours)}<small>+${gain}</small></div>
-      <div class="measure">${label}</div>
-      <div class="bars" aria-hidden="true">${bars}</div>
-    </a>`;
-  }).join('');
-}
 let current = 0;
 function renderRanking(){
   const values=scores(current,Number($('#metric').value));
@@ -124,7 +111,6 @@ function selectTest(b,metric=featured[b].metric) {
   renderRanking();
 }
 drawRadar();
-drawCards();
 benchmarks.forEach(({name},i)=>{
   const choice=document.createElement('button');
   choice.textContent=name;
@@ -151,7 +137,9 @@ document.addEventListener('keydown',e=>{
 const links=[...nav.children];
 const sections=links.map(a=>$(a.hash));
 function onScroll(){
-  $('header').classList.toggle('solid',scrollY>18);
+  const header = $('header');
+  header.classList.toggle('solid',scrollY>18);
+  header.classList.toggle('on-paper',sections[0].getBoundingClientRect().bottom<=header.offsetHeight+1);
   let active=sections.findLastIndex(s=>s.getBoundingClientRect().top<=innerHeight*.32);
   if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)active=links.length-1;
   links.forEach((a,i)=>a.classList.toggle('active',i===active));

@@ -540,6 +540,32 @@ body {
   background: #72e1d1;
   box-shadow: 0 0 0 .24rem rgba(114, 225, 209, .12), 0 0 1rem rgba(114, 225, 209, .64);
 }
+.hero-acceptance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  margin: 0 auto clamp(1rem, 2.4svh, 1.65rem);
+  color: #ffe19a;
+  font-size: clamp(1.38rem, 2.15vw, 1.95rem);
+  line-height: 1.35;
+  text-shadow: 0 2px 8px #080c12, 0 0 22px #080c1299;
+}
+.hero-acceptance strong { font-weight: 600; letter-spacing: .015em; }
+.hero-acceptance span:last-child { transform: scaleX(-1); }
+.hero-acceptance::before,
+.hero-acceptance::after {
+  content: "";
+  width: min(5vw, 3.6rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+  opacity: .72;
+}
+.hero-acceptance::after { transform: scaleX(-1); }
+@media (max-width: 560px) {
+  .hero-acceptance { font-size: min(5.5vw, 1.38rem); gap: .32em; margin-inline: -.55rem; }
+  .hero-acceptance::before, .hero-acceptance::after { display: none; }
+}
 .hero-title {
   margin-top: 0;
   font-family: "Space Grotesk", Inter, sans-serif;
